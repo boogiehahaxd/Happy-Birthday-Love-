@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 20th Birthday Love!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        /* Font imports: Poppins, Pacifico, Great Vibes (new thin cursive), Times New Roman (system font) */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700;800&family=Great+Vibes&display=swap');
+
+        /* Custom Styles for Pastel Marine Vibe */
+        .ocean-bg {
+            /* Pastel gradient: Sky Blue to Light Purple */
+            background: linear-gradient(180deg, #e0f7fa 0%, #e6e0ff 100%);
+            animation: tide 30s ease-in-out infinite alternate;
+        }
+        @keyframes tide {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+        .bubble {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            /* Pastel Yellow */
+            background-color: rgba(255, 255, 179, 0.7); 
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: float 10s linear infinite;
+        }
+        .bubble:nth-child(1) { top: 10%; left: 5%; animation-duration: 12s; width: 20px; height: 20px; }
+        .bubble:nth-child(2) { top: 50%; left: 80%; animation-duration: 8s; }
+        .bubble:nth-child(3) { top: 90%; left: 30%; animation-duration: 15s; width: 25px; height: 25px; }
+        .bubble:nth-child(4) { top: 20%; left: 40%; animation-duration: 9s; }
+        .bubble:nth-child(5) { top: 70%; left: 60%; animation-duration: 11s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+
+        .pacific-font {
+            font-family: 'Pacifico', cursive;
+        }
+        
+        .poppins-font {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .great-vibes-font {
+            font-family: 'Great Vibes', cursive;
+            /* Great Vibes is naturally thin and elegant */
+        }
+
+        .times-new-roman-font {
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .card-shimmer {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .letter-card {
+            background-color: #ffffff; /* White card */
+            padding: 30px;
+            border-radius: 1rem;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+            min-height: 250px;
+            position: relative; /* For absolutely positioned stars */
+            overflow: hidden; /* Keep stars inside the card */
+            z-index: 1; /* Ensure text is above stars */
+        }
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Small pastel stars pattern */
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e0f2f7' fill-opacity='0.5'%3E%3Cpath fill-rule='evenodd' d='M10 0l2.95 6.05L20 7.5l-4 3.9L17 18l-7-3.5L3 18l1-6.6L0 7.5l7.05-1.45L10 0z'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 40px;
+            opacity: 0.4; /* So it's very subtle */
+            animation: rotateStars 60s linear infinite; /* Slow rotation */
+            z-index: -1; /* Behind the text */
+        }
+
+        @keyframes rotateStars {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer elements styling (Simplified) */
+        .footer-elements {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px; /* Increased space for cleaner look */
+            margin-top: 5px; 
+        }
+        .footer-element {
+            font-size: 1.5rem; /* Slightly larger elements */
+            opacity: 0.8;
+            animation: bounce 2.5s infinite ease-in-out; 
+            line-height: 1; /* Fix vertical alignment */
+        }
+        .footer-element:nth-child(even) { animation-delay: 0.5s; } 
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+    </style>
+</head>
+<body class="ocean-bg min-h-screen text-gray-800 font-sans relative overflow-hidden">
+
+    <!-- Bubbles (Stickers) Background - Pastel Yellow bubbles -->
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <div class="container mx-auto p-4 flex flex-col items-center py-10">
+
+        <!-- Header and Main Title -->
+        <header class="text-center mb-8 bg-white/70 p-4 rounded-full card-shimmer backdrop-blur-sm">
+            <h1 class="text-5xl md:text-6xl text-[#673ab7] leading-tight">
+                <span class="poppins-font font-bold">Happy 20th Birthday</span> <span class="great-vibes-font">Love!</span>
+            </h1>
+            <p class="text-lg md:text-xl font-semibold text-[#8e24aa] mt-2 poppins-font">
+                November 29th
+            </p>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="w-full max-w-2xl bg-white p-8 md:p-10 rounded-3xl card-shimmer shadow-2xl relative border-4 border-[#ffecb3]">
+
+            <!-- Happy Birthday Song Section (Before the letter) -->
+            <section class="text-center mb-8 bg-[#f3e5f5] p-6 rounded-xl shadow-inner">
+                <!-- Applied great-vibes-font and increased size to text-3xl -->
+                <h3 class="text-3xl mb-4 text-[#673ab7] great-vibes-font">
+                    This is for U!
+                </h3>
+                <button id="playBirthdaySongBtn" data-song="birthday" class="song-btn bg-[#f48fb1] hover:bg-[#f8bbd0] text-white font-semibold py-3 px-6 rounded-full shadow-lg transition duration-200 transform hover:scale-105 active:scale-95 flex items-center justify-center mx-auto w-full max-w-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v14c0 1.657-1.55 3-3.468 3-1.92 0-3.472-1.343-3.472-3V7.276a2 2 0 00-.776-1.528l-4.524-3.535a2 2 0 00-2.348-.124A2 2 0 001 4.793V19a4 4 0 004 4c1.92 0 3.472-1.343 3.472-3.001C8.472 17.079 7.086 16 5.472 16A2 2 0 005 16c-1.92 0-3.472 1.343-3.472 3 0 1.657 1.55 3 3.468 3 1.92 0 3.472-1.343 3.472-3V7.276z" />
+                    </svg>
+                    Tap Me Baby
+                </button>
+            </section>
+
+            <!-- Letter from the Heart Header -->
+            <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#ffecb3] text-[#673ab7] font-bold px-4 py-1 rounded-full text-sm shadow-md poppins-font border border-[#ffd54f]">
+                My Love Letter
+            </div>
+            
+            <h2 class="text-3xl font-extrabold text-center mb-6 text-[#673ab7] poppins-font border-b pb-3 border-[#c5cae9]">
+                My Love Letter
+            </h2>
+
+            <!-- Main Letter Body -->
+            <div class="letter-card border-l-8 border-[#f48fb1]">
+                <p class="text-lg leading-relaxed text-gray-700 whitespace-pre-line times-new-roman-font">
+                    Yay! Happy birthday babe! Come home early this Christmas ha, let’s have an ukay date and kain tau marami, libre mo. Hahahaha love u bes, I wish for your safety babe also for your health. I’m sorry if laging mainit ang ulo ko sayo, nakakapikon ka kasi hehehe. I don’t know what to say anymore but always remember that I love you so much babe, uwi na and let’s bembangan na. Love ya, forever!
+                </p>
+            </div>
+
+            <hr class="my-8 border-[#bbdefb]">
+
+            <!-- Ikaw at Ako Link Section -->
+            <section class="text-center bg-[#e3f2fd] p-6 rounded-xl shadow-inner">
+                <h3 class="text-xl font-bold mb-4 text-[#1976d2] poppins-font">
+                    A Song That Reminds
+                    Me of You, love ya!
+                </h3>
+                <p class="font-semibold text-gray-700 mb-3 poppins-font"/p>
+                <a href="https://youtu.be/l5ta60yfryc?si=uaAiZpFH8d9kzDGK" target="_blank" class="song-link-btn bg-[#fff176] hover:bg-[#ffee58] text-[#673ab7] font-semibold py-3 px-6 rounded-full shadow-lg transition duration-200 transform hover:scale-105 flex items-center justify-center mx-auto w-full max-w-sm border border-[#ffeb3b]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.121l-3.376-2.251A1 1 0 0010 9.777v4.446a1 1 0 001.376.892l3.376-2.251a1 1 0 000-1.782z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Play on YouTube
+                </a>
+            </section>
+
+            <p id="songStatus" class="mt-4 text-sm font-medium text-gray-600 italic text-center poppins-font">
+                Click the button to play the birthday tune!
+            </p>
+
+        </main>
+
+        <!-- Footer/Signature (Updated with fewer elements and thin cursive font) -->
+        <footer class="mt-10 w-full max-w-2xl text-center p-4 rounded-full bg-[#9575cd] text-white shadow-xl">
+            <div class="footer-elements">
+                <!-- Left Elements (Star, Shell) -->
+                <span class="footer-element" style="color:#f9a8d4; animation-delay:0s;">🌟</span> <!-- Pink Star -->
+                <span class="footer-element" style="color:#a7f3d0; animation-delay:0.3s;">🐚</span> <!-- Green Shell -->
+                
+                <!-- Signature with Thin Cursive Font -->
+                <span class="text-3xl great-vibes-font">Love, Jel</span>
+
+                <!-- Right Elements (Ocean/Wave, Star) -->
+                <span class="footer-element" style="color:#93c5fd; animation-delay:0.6s;">🌊</span> <!-- Blue Wave/Ocean -->
+                <span class="footer-element" style="color:#fcd34d; animation-delay:0.9s;">⭐</span> <!-- Yellow Star -->
+            </div>
+        </footer>
+        
+    </div>
+
+    <script>
+        const playBirthdaySongBtn = document.getElementById('playBirthdaySongBtn');
+        const songStatus = document.getElementById('songStatus');
+        
+        let melodySynth = new Tone.Synth({
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.05, decay: 0.2, sustain: 0.3, release: 1.5 }
+        }).toDestination();
+        
+        let isPlaying = false;
+        
+        // Happy Birthday Song Notes (Sequential data: note and duration)
+        const birthdayMelody = [
+            // Phrase 1: Happy birthday to you
+            { note: "G4", duration: "8n" }, { note: "G4", duration: "8n" },
+            { note: "A4", duration: "4n" }, { note: "G4", duration: "4n" },
+            { note: "C5", duration: "4n" }, { note: "B4", duration: "2n" },
+            { note: null, duration: "8n" }, // Short Rest
+
+            // Phrase 2: Happy birthday to you
+            { note: "G4", duration: "8n" }, { note: "G4", duration: "8n" },
+            { note: "A4", duration: "4n" }, { note: "G4", duration: "4n" },
+            { note: "D5", duration: "4n" }, { note: "C5", duration: "2n" },
+            { note: null, duration: "8n" }, // Short Rest
+
+            // Phrase 3: Happy birthday dear [name]
+            { note: "G4", duration: "8n" }, { note: "G4", duration: "8n" },
+            { note: "G5", duration: "4n" }, { note: "E5", duration: "4n" },
+            { note: "C5", duration: "4n" }, { note: "B4", duration: "4n" },
+            { note: "A4", duration: "2n" },
+            { note: null, duration: "8n" }, // Short Rest
+
+            // Phrase 4: Happy birthday to you
+            { note: "F5", duration: "8n" }, { note: "F5", duration: "8n" },
+            { note: "E5", duration: "4n" }, { note: "C5", duration: "4n" },
+            { note: "D5", duration: "4n" }, { note: "C5", duration: "2n" },
+        ];
+
+
+        async function playBirthdaySong() {
+            if (isPlaying) return;
+
+            await Tone.start();
+            isPlaying = true;
+
+            playBirthdaySongBtn.disabled = true;
+            playBirthdaySongBtn.classList.add('animate-pulse');
+            songStatus.textContent = `Playing Happy Birthday Song... 🎶`;
+
+            Tone.Transport.bpm.value = 120;
+            const now = Tone.now();
+            let currentTime = 0; 
+
+            birthdayMelody.forEach(item => {
+                const startTime = now + currentTime;
+                
+                if (item.note) {
+                    melodySynth.triggerAttackRelease(item.note, item.duration, startTime);
+                }
+                
+                currentTime += Tone.Time(item.duration).toSeconds(); 
+            });
+            
+            setTimeout(() => {
+                isPlaying = false;
+                playBirthdaySongBtn.disabled = false;
+                playBirthdaySongBtn.classList.remove('animate-pulse');
+                songStatus.textContent = "Click the button to play the birthday tune!";
+            }, currentTime * 1000 + 500); 
+        }
+
+        playBirthdaySongBtn.addEventListener('click', playBirthdaySong);
+    </script>
+</body>
+</html>
